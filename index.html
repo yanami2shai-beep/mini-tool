@@ -59,6 +59,10 @@
       margin-bottom: 10px;
     }
 
+    .row-full {
+      margin-bottom: 10px;
+    }
+
     .row-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -193,7 +197,7 @@
     .plan-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 6px;
       margin-bottom: 6px;
     }
@@ -203,6 +207,7 @@
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
+      word-break: break-word;
     }
 
     .plan-name:hover {
@@ -217,6 +222,7 @@
       color: var(--tag-text);
       margin-left: 5px;
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .plan-metrics {
@@ -317,13 +323,13 @@
 <body>
   <div class="card">
     <h2>绕路时薪计算器</h2>
-    <div class="row">
-      <div><label>方案名称</label><input id="plan_name" type="text" value="方案 1"></div>
-      <div><label>订单收入 m (元)</label><input id="m" type="number" step="0.5" inputmode="decimal" value="25"></div>
+    <div class="row-full">
+      <label>方案名称</label>
+      <input id="plan_name" type="text" value="方案 1" placeholder="可输入较长的路线或订单说明">
     </div>
     <div class="row">
+      <div><label>订单收入 m (元)</label><input id="m" type="number" step="0.5" inputmode="decimal" value="25"></div>
       <div><label>原路程 A→B (km)</label><input id="s_ab" type="number" step="0.1" inputmode="decimal" value="10"></div>
-      <div></div>
     </div>
     <div class="row-3">
       <div><label title="离起点距离 A→A' (km)">离起点 A→A'</label><input id="s_aa1" type="number" step="0.1" inputmode="decimal" value="2"></div>
